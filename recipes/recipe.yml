@@ -34,14 +34,7 @@ modules:
         - distrobox
         - podman
         - NetworkManager
-        - iproute
-        - iputils
-        - bind-utils
-        - traceroute
-        - mtr
         - curl
-        - wget2-wget
-        - nmap-ncat
         - kitty
         - fish
         - mpv
@@ -72,6 +65,7 @@ modules:
           - md.obsidian.Obsidian
           - com.spotify.Client
           - com.github.libresprite.LibreSprite
+          - org.godotengine.Godot
       - scope: user # Also add Flathub user repo, but no user package
 
   - type: brew
