@@ -22,6 +22,10 @@ modules:
       packages:
         - mango
         - noctalia
+        - fuzzel
+        - wl-clipboard
+        - xdg-desktop-portal-gtk
+        - xdg-desktop-portal-wlr
         - pipewire
         - pipewire-pulseaudio
         - wireplumber
@@ -31,6 +35,23 @@ modules:
         - podman
         - kitty
         - fish
+        - mpv
+        - imv
+        - zathura
+        - zathura-pdf-poppler
+        - neovim
+        - git
+        - git-lfs
+
+  - type: dnf
+    repos:
+      files:
+        - https://raw.githubusercontent.com/terrapkg/subatomic-repos/main/terra.repo
+        - vscode.repo
+    install:
+      packages:
+        - luciole
+        - code
 
   - type: default-flatpaks
     configurations:
@@ -38,12 +59,14 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
-          - org.gnome.Loupe
           - app.zen_browser.zen
+          - md.obsidian.Obsidian
+          - com.spotify.Client
+          - com.github.libresprite.LibreSprite
       - scope: user # Also add Flathub user repo, but no user package
 
   - type: brew
-  - nofile-limits: true
-  - brew-analytics: false
+    nofile-limits: true
+    brew-analytics: false
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
