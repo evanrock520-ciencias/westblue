@@ -13,3 +13,5 @@ brew "fastfetch"
 brew "just"
 brew "just"
 brew "gh"
+
+cask "codex"
