@@ -33,15 +33,24 @@ modules:
         - mesa-vulkan-drivers
         - distrobox
         - podman
+        - NetworkManager
+        - iproute
+        - iputils
+        - bind-utils
+        - traceroute
+        - mtr
+        - curl
+        - wget2-wget
+        - nmap-ncat
         - kitty
         - fish
         - mpv
         - imv
         - zathura
-        - zathura-pdf-poppler
         - neovim
         - git
         - git-lfs
+        - chezmoi
 
   - type: dnf
     repos:
