@@ -9,6 +9,32 @@ description: This is my personal OS image.
 base-image: quay.io/fedora/fedora-bootc
 image-version: 45 # You can pin to a specific version of Fedora as well
 
+stages:
+  - name: desktop
+    from: quay.io/fedora/fedora:45
+    modules:
+      - type: dnf
+        install:
+          packages:
+            - curl
+            - gcc
+            - gzip
+            - libjpeg-turbo-devel
+            - libpng-devel
+            - libwebp-devel
+            - libxkbcommon-devel
+            - meson
+            - ninja-build
+            - pkgconf-pkg-config
+            - scdoc
+            - tar
+            - wayland-devel
+            - wayland-protocols-devel
+            - xz
+      - type: script
+        scripts:
+          - build-desktop.sh
+
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
@@ -33,17 +59,30 @@ modules:
         - mesa-vulkan-drivers
         - distrobox
         - podman
+        - docker
         - NetworkManager
+        - NetworkManager-wifi
+        - realtek-firmware
+        - bluez
         - curl
         - kitty
         - fish
         - mpv
         - imv
         - zathura
+        - zathura-pdf-poppler
         - neovim
         - git
         - git-lfs
         - chezmoi
+        - ibm-plex-sans-fonts
+        - breeze-icon-theme
+        - libjpeg-turbo
+        - libpng
+        - libwebp
+        - libwayland-client
+        - libxkbcommon
+        - https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
 
   - type: dnf
     repos:
@@ -54,6 +93,26 @@ modules:
       packages:
         - luciole
         - code
+        - lilex-nerd-fonts
+        - bibata-cursor-theme
+        - libavcodec-freeworld
+        - mesa-va-drivers-freeworld
+        - libva-utils
+        - gstreamer1-plugins-good
+        - gstreamer1-plugins-bad-free
+        - gstreamer1-plugins-bad-freeworld
+        - gstreamer1-plugins-ugly
+        - gstreamer1-plugin-libav
+
+  - type: copy
+    from: desktop
+    src: /out/usr/
+    dest: /usr/
+
+  - type: script
+    snippets:
+      - matuwall --version
+      - test -d /usr/share/icons/pixora-dark/scalable/apps
 
   - type: default-flatpaks
     configurations:
