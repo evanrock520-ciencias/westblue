@@ -78,6 +78,9 @@ modules:
         - chezmoi
         - ibm-plex-sans-fonts
         - breeze-icon-theme
+        - glib2
+        - gsettings-desktop-schemas
+        - dconf
         - libjpeg-turbo
         - libpng
         - libwebp
