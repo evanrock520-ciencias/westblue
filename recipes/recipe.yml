@@ -57,6 +57,7 @@ modules:
         - wireplumber
         - mesa-dri-drivers
         - mesa-vulkan-drivers
+        - flatpak
         - distrobox
         - podman
         - docker
