@@ -47,6 +47,10 @@ modules:
     install:
       packages:
         - mango
+        - cinnamon
+        - cinnamon-session
+        - xorg-x11-server-Xorg
+        - xorg-x11-xinit
         - noctalia
         - fuzzel
         - wl-clipboard
